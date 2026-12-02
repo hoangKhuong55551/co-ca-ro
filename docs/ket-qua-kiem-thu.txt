@@ -1,0 +1,99 @@
+=== Kiem thu de 36 - Co caro hai nguoi qua mang ===
+Ngay chay: 02/12/2026 18:43:40,86
+java version "25.0.2" 2026-01-20 LTS
+Java(TM) SE Runtime Environment (build 25.0.2+10-LTS-69)
+Java HotSpot(TM) 64-Bit Server VM (build 25.0.2+10-LTS-69, mixed mode, sharing)
+
+--- Lan chay 1/5 ---
+Loi ket noi voi O7: Connection reset
+
+Test run finished after 574 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        91 tests found           ]
+[         0 tests skipped         ]
+[        91 tests started         ]
+[         0 tests aborted         ]
+[        91 tests successful      ]
+[         0 tests failed          ]
+
+Lan 1: DAT
+
+--- Lan chay 2/5 ---
+Loi ket noi voi An: Socket closed
+
+Test run finished after 536 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        91 tests found           ]
+[         0 tests skipped         ]
+[        91 tests started         ]
+[         0 tests aborted         ]
+[        91 tests successful      ]
+[         0 tests failed          ]
+
+Lan 2: DAT
+
+--- Lan chay 3/5 ---
+
+Test run finished after 549 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        91 tests found           ]
+[         0 tests skipped         ]
+[        91 tests started         ]
+[         0 tests aborted         ]
+[        91 tests successful      ]
+[         0 tests failed          ]
+
+Lan 3: DAT
+
+--- Lan chay 4/5 ---
+
+Test run finished after 536 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        91 tests found           ]
+[         0 tests skipped         ]
+[        91 tests started         ]
+[         0 tests aborted         ]
+[        91 tests successful      ]
+[         0 tests failed          ]
+
+Lan 4: DAT
+
+--- Lan chay 5/5 ---
+
+Test run finished after 739 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        91 tests found           ]
+[         0 tests skipped         ]
+[        91 tests started         ]
+[         0 tests aborted         ]
+[        91 tests successful      ]
+[         0 tests failed          ]
+
+Lan 5: DAT
+
+TONG KET: DAT

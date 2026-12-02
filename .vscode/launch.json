@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "May chu",
+      "request": "launch",
+      "mainClass": "vn.dau.caro.mang.MayChu",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "May khach",
+      "request": "launch",
+      "mainClass": "vn.dau.caro.giaodien.MayKhach",
+      "console": "integratedTerminal"
+    }
+  ]
+}

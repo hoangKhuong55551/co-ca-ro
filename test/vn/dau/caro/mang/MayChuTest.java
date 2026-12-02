@@ -275,12 +275,12 @@ class MayChuTest {
             binh.docDen("TAMBIET");
             // Chờ máy chủ dọn xong phiên rồi mới hỏi danh sách.
             String tin = "";
-            for (int i = 0; i < 50 && !tin.equals("TIN co 0 van, go XEM <maVan> de xem"); i++) {
+            for (int i = 0; i < 50 && !tin.equals("HETDS 0"); i++) {
                 Thread.sleep(20);
                 xem.gui("DSVAN");
-                tin = xem.docDen("TIN");
+                tin = xem.docDen("HETDS");
             }
-            assertEquals("TIN co 0 van, go XEM <maVan> de xem", tin);
+            assertEquals("HETDS 0", tin);
         }
     }
 

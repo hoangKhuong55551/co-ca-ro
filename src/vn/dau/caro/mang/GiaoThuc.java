@@ -14,7 +14,7 @@ import vn.dau.caro.model.TrangThaiVan;
 // Chủ gửi:    CHAO <ten> | CHO | BATDAU <maVan> <quan> <tenDoiThu> | XEMVAN <maVan> <tenX> <tenO>
 //             NUOC <stt> <quan> <hang> <cot> | LUOT <quan> | KETTHUC <trangThai> | VANMOI
 //             LS <stt> <quan> <hang> <cot> | HETLS <soNuoc> | VAN <ma> <tenX> <tenO> <trangThai> <soNuoc>
-//             LOI <maLoi> <mo ta> | TIN <noi dung> | TAMBIET
+//             HETDS <soVan> | LOI <maLoi> <mo ta> | TIN <noi dung> | TAMBIET
 public final class GiaoThuc {
     public static final int CONG_MAC_DINH = 5000;
 
@@ -28,6 +28,7 @@ public final class GiaoThuc {
     public static final String VANMOI = "VANMOI";
     public static final String LS = "LS";
     public static final String HETLS = "HETLS";
+    public static final String HETDS = "HETDS";
     public static final String VAN = "VAN";
     public static final String LOI = "LOI";
     public static final String TIN = "TIN";
@@ -116,6 +117,10 @@ public final class GiaoThuc {
 
     public static String hetLichSu(int soNuoc) {
         return HETLS + " " + soNuoc;
+    }
+
+    public static String hetDanhSach(int soVan) {
+        return HETDS + " " + soVan;
     }
 
     public static String luot(QuanCo quan) {

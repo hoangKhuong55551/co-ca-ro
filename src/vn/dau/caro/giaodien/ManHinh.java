@@ -75,6 +75,7 @@ public class ManHinh {
                 yield "Van moi bat dau, X di truoc.\n" + ban.ve();
             }
             case GiaoThuc.LOI -> "[LOI] " + phanConLai(dong, 2);
+            case GiaoThuc.HETDS -> "Co " + phan(p, 1) + " van, go XEM <maVan> de xem";
             case GiaoThuc.TIN -> "* " + phanConLai(dong, 1);
             case GiaoThuc.TAMBIET -> "Tam biet.";
             default -> dong;

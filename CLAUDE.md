@@ -5,7 +5,7 @@
 - **Đề 36 "Cờ caro hai người qua mạng"** của bài tập lớn AJP201 (đề gốc: `../detai36.png`).
   Bảng chức năng: `docs/danh-sach-chuc-nang.md`. Sơ đồ: `docs/so-do/`.
 - **Cấu trúc package** (gốc `vn.dau.caro`), phụ thuộc chỉ đi từ trên xuống:
-  - `giaodien`: máy khách dòng lệnh (`MayKhach`, `ManHinh`)
+  - `giaodien`: máy khách đồ hoạ Swing (`MayKhachDoHoa`, `TrangThaiKhach`) và dòng lệnh (`MayKhach`, `ManHinh`)
   - `mang`: giao thức văn bản, máy chủ socket đa luồng, điều phối ván (`GiaoThuc`, `Lenh`, `MayChu`, `XuLyKhach`, `PhienVan`, `KenhGui`)
   - `nghiepvu`: luật ván và ghép cặp (`VanCo`, `PhongGhepCap`). **Không được import `mang` hay `giaodien`.**
   - `model`: dữ liệu (`BanCo`, `QuanCo`, `TrangThaiVan`, `NuocDi`, `KetQua`, `MaLoi`)
@@ -13,6 +13,7 @@
   Mọi phép nghiệp vụ trả về kiểu này; không ném ngoại lệ cho lỗi do người chơi gây ra.
 - **Java 21** (`--release 21`), không thêm thư viện nào ngoài JUnit 5 trong `lib/`.
 - Chỉ dùng kỹ thuật có trong slide các chương đã học (`../chuong-01-slide.pdf` … `../chuong-06-slide.pdf`).
+  Ngoại lệ duy nhất: Swing trong `MayKhachDoHoa` (nhóm tự thêm giao diện đồ hoạ, slide không dạy).
 - Đóng tệp, socket, luồng bằng try-with-resources; không dùng biến toàn cục.
 - Thứ tự giành khoá: khoá `this` của `XuLyKhach` → khoá của `PhienVan` → `khoaGui`. Không giành ngược lại.
 - Mỗi lần chỉ làm một chức năng trong bảng; viết test trước; **không sửa test cho xanh**.

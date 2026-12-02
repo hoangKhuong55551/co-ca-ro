@@ -21,6 +21,7 @@ Bảng sắp theo thứ tự nên làm: mô hình dữ liệu → nghiệp vụ 
 | F13 | Máy khách dòng lệnh, vẽ bàn cờ | Ứng dụng mạng | Dòng lạ hoặc hỏng từ máy chủ; máy chủ đóng kết nối; không kết nối được | `Socket` (Ch5), `Thread` + lambda `Runnable` (Ch2, Ch4), text block (Ch6), biểu thức switch (Ch6), try-with-resources (Ch6) | F08, F09 | |
 | F11 | Chơi lại sau khi hết ván | Mở rộng | Xin chơi lại khi ván chưa hết; chỉ một bên đồng ý; một bên gõ hai lần; đối thủ đã rời | `HashSet` (Ch3), `synchronized` (Ch4) | F06, F09 | |
 | F12 | Người xem nhận nước đi theo thời gian thực | Mở rộng | Vào xem giữa chừng (nhận lại lịch sử); xem ván đã hết; mã ván không tồn tại; người xem gõ DANH; người xem rời đi | `ArrayList` (Ch3), Streams `map`, `forEach`, tham chiếu phương thức (Ch2), giao tiếp hàm `KenhGui` (Ch2) | F05, F09, F10 | |
+| F15 | Máy khách đồ hoạ: bấm chuột để đánh, danh sách ván để xem | Ngoài đề (nhóm tự thêm cho dễ chơi) | Bấm khi chưa tới lượt hoặc vào ô đã có quân; tên không hợp lệ; không kết nối được; mất kết nối giữa ván; danh sách ván tới từng dòng | Swing (`JFrame`, `JPanel`), **không có trong slide**; lớp ẩn danh `MouseAdapter` (Ch1), lambda (Ch2), `Thread` + `volatile` (Ch4), `Socket` (Ch5), record, biểu thức switch, try-with-resources (Ch6) | F08, F09 | |
 | F14 | Một lệnh kiểm thử `kiemthu.bat` | Plan bước 6 | Một phép thử hỏng thì mã thoát khác 0 | JUnit 5 (thư viện duy nhất ngoài JDK) | tất cả | |
 
 ## Đối chiếu trường hợp biên với phép thử
@@ -37,6 +38,7 @@ Mỗi trường hợp biên trong bảng có ít nhất một phép thử:
 | F09, F11, F12 (không socket) | `test/vn/dau/caro/mang/PhienVanTest.java` |
 | F09, F10, F11, F12 (socket thật) | `test/vn/dau/caro/mang/MayChuTest.java` |
 | F13 | `test/vn/dau/caro/giaodien/ManHinhTest.java` |
+| F15 (phần trạng thái, không gồm cửa sổ Swing) | `test/vn/dau/caro/giaodien/TrangThaiKhachTest.java` |
 
 ## Quyết định chung của nhóm
 

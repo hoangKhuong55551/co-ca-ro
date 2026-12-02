@@ -10,7 +10,7 @@ Máy chủ ghép cặp và điều phối ván cờ caro 15×15 qua socket TCP. 
 ## Yêu cầu
 
 - JDK 21 trở lên (mã nguồn biên dịch với `--release 21`).
-- Không dùng thư viện nào ngoài JUnit 5 (đã có sẵn trong `lib/`).
+- Không dùng thư viện nào ngoài JUnit 5 (đã có sẵn trong `lib/`). Giao diện đồ hoạ dùng Swing có sẵn trong JDK.
 
 ## Cây thư mục
 
@@ -20,14 +20,28 @@ duanjava/
 │   ├── model/        QuanCo, TrangThaiVan, NuocDi, BanCo, KetQua, MaLoi
 │   ├── nghiepvu/     VanCo, PhongGhepCap           (không phụ thuộc mạng, giao diện)
 │   ├── mang/         GiaoThuc, Lenh, KenhGui, PhienVan, XuLyKhach, MayChu
-│   └── giaodien/     ManHinh, MayKhach
+│   └── giaodien/     MayKhachDoHoa, TrangThaiKhach (đồ hoạ); MayKhach, ManHinh (dòng lệnh)
 ├── test/vn/dau/caro/ các lớp test JUnit 5, cùng cấu trúc package với src
 ├── lib/              junit-platform-console-standalone-1.11.4.jar
 ├── docs/             bảng chức năng, sơ đồ, kết quả kiểm thử
 ├── .vscode/          cấu hình để mở và chạy bằng Visual Studio Code
+├── choi.bat          bấm đúp để chơi thử: mở máy chủ và hai cửa sổ đồ hoạ
 ├── kiemthu.bat       một lệnh biên dịch lại và chạy toàn bộ kiểm thử
 └── README.md
 ```
+
+## Chơi nhanh bằng giao diện đồ hoạ
+
+Bấm đúp `choi.bat` (hoặc gõ `.\choi.bat`). Tệp này biên dịch lại mã nguồn, mở một cửa sổ máy chủ và hai cửa sổ
+người chơi tên An và Binh đã kết nối sẵn. Ở mỗi cửa sổ bấm **Ghép cặp**, rồi **bấm chuột vào ô** để đánh.
+
+- Dòng chữ lớn phía trên cho biết đang tới lượt ai, hoặc ai thắng. Ô vừa đánh được tô vàng.
+- **Chơi lại**: bấm sau khi hết ván; cả hai cùng bấm thì ván mới bắt đầu.
+- **Xem ván**: ở khung "Các ván đang có" chọn một ván rồi bấm **Xem ván đã chọn**.
+- Chơi giữa hai máy: máy kia chạy `javaw -cp bin vn.dau.caro.giaodien.MayKhachDoHoa <IP máy chủ> 5000 <tên>`,
+  hoặc mở cửa sổ rồi tự nhập máy chủ, cổng, tên và bấm **Kết nối**.
+
+Máy khách đồ hoạ và máy khách dòng lệnh dùng chung một giao thức nên chơi được với nhau.
 
 ## Biên dịch và chạy bằng dòng lệnh
 
@@ -42,13 +56,14 @@ java -cp bin vn.dau.caro.mang.MayChu
 java -cp bin vn.dau.caro.mang.MayChu 6000
 
 # Cửa sổ 2, 3, ...: mỗi người chơi hoặc người xem một cửa sổ
-java -cp bin vn.dau.caro.giaodien.MayKhach
+java -cp bin vn.dau.caro.giaodien.MayKhachDoHoa      # đồ hoạ
+java -cp bin vn.dau.caro.giaodien.MayKhach           # dòng lệnh
 java -cp bin vn.dau.caro.giaodien.MayKhach 192.168.1.10 6000
 ```
 
 Hai máy khác nhau trong cùng mạng nội bộ: thay `localhost` bằng IP của máy chạy máy chủ.
 
-## Cách chơi
+## Cách chơi bằng dòng lệnh
 
 Sau khi kết nối, gõ lệnh rồi Enter (không phân biệt hoa thường):
 
@@ -73,7 +88,7 @@ Mỗi thông điệp một dòng, các phần cách nhau bằng dấu cách, mã
 | Chủ → Khách | `CHAO <ten>` · `CHO` · `BATDAU <maVan> <quan> <tenDoiThu>` · `XEMVAN <maVan> <tenX> <tenO>` |
 | | `NUOC <stt> <quan> <hang> <cot>` · `LUOT <quan>` · `KETTHUC <X_THANG\|O_THANG\|HOA>` · `VANMOI` |
 | | `LS <stt> <quan> <hang> <cot>` · `HETLS <soNuoc>` · `VAN <ma> <tenX> <tenO> <trangThai> <soNuoc>` |
-| | `LOI <maLoi> <mo ta>` · `TIN <noi dung>` · `TAMBIET` |
+| | `HETDS <soVan>` · `LOI <maLoi> <mo ta>` · `TIN <noi dung>` · `TAMBIET` |
 
 ## Kiểm thử
 
@@ -95,7 +110,7 @@ java -jar lib/junit-platform-console-standalone-1.11.4.jar execute --class-path 
 
 1. Cài extension **Extension Pack for Java** (Microsoft).
 2. **File > Open Folder**, chọn thư mục `duanjava`.
-3. Mở tab **Run and Debug** (`Ctrl+Shift+D`): chạy cấu hình **May chu** trước, rồi **May khach** (chạy nhiều lần để có nhiều người chơi).
+3. Mở tab **Run and Debug** (`Ctrl+Shift+D`): chạy cấu hình **May chu** trước, rồi **May khach do hoa** (chạy hai lần để có hai người chơi).
 4. Chạy test trong **Testing view** (biểu tượng bình thí nghiệm).
 
 ## Giới hạn đã biết

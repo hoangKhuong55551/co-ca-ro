@@ -134,7 +134,7 @@ public class MayChu implements AutoCloseable {
                 .sorted(Comparator.comparingInt(PhienVan::ma))
                 .collect(Collectors.toList());
         ds.stream().map(PhienVan::moTa).forEach(kenh::gui);
-        kenh.gui(GiaoThuc.tin("co " + ds.size() + " van, go XEM <maVan> de xem"));
+        kenh.gui(GiaoThuc.hetDanhSach(ds.size()));
     }
 
     /** Khách rời một phiên: người xem thì bỏ khỏi danh sách xem, người chơi thì xử thua nếu ván đang dở. */

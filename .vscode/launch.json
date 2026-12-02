@@ -10,6 +10,12 @@
     },
     {
       "type": "java",
+      "name": "May khach do hoa",
+      "request": "launch",
+      "mainClass": "vn.dau.caro.giaodien.MayKhachDoHoa"
+    },
+    {
+      "type": "java",
       "name": "May khach",
       "request": "launch",
       "mainClass": "vn.dau.caro.giaodien.MayKhach",

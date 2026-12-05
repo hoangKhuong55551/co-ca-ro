@@ -16,6 +16,7 @@
   Ngoại lệ duy nhất: Swing trong `MayKhachDoHoa` (nhóm tự thêm giao diện đồ hoạ, slide không dạy).
 - Đóng tệp, socket, luồng bằng try-with-resources; không dùng biến toàn cục.
 - Thứ tự giành khoá: khoá `this` của `XuLyKhach` → khoá của `PhienVan` → `khoaGui`. Không giành ngược lại.
+  Khi đang giữ `khoaGui` chỉ được ghi socket hoặc `xepHang` vào hàng chờ, không gọi sang `PhienVan` hay `MayChu.roiVan`.
 - Mỗi lần chỉ làm một chức năng trong bảng; viết test trước; **không sửa test cho xanh**.
 - Toạ độ hàng, cột đánh số từ 0 đến 14 ở mọi nơi. Chuỗi gửi qua mạng và in ra màn hình viết không dấu.
 - Trả lời bằng tiếng Việt.

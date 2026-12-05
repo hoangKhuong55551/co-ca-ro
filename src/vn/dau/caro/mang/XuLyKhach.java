@@ -173,9 +173,14 @@ class XuLyKhach implements Runnable, KenhGui {
             dangCho = true;
         }
         mayChu.roiVan(this, cu, quanCu);
-        // Gửi CHO trước khi vào hàng: nếu ghép được ngay thì BATDAU vẫn tới sau CHO.
-        gui(GiaoThuc.CHO);
-        if (!mayChu.xepHang(this).laThanhCong()) {
+        // Vào hàng rồi mới gửi CHO, cả hai trong khoaGui: khách thấy CHO là chắc chắn đã đứng trong hàng
+        // (ai thấy CHO trước thì cầm X), và BATDAU do luồng ghép cặp gửi cũng cần khoaGui nên luôn tới sau CHO.
+        boolean daVaoHang;
+        synchronized (khoaGui) {
+            daVaoHang = mayChu.xepHang(this).laThanhCong();
+            if (daVaoHang) gui(GiaoThuc.CHO);
+        }
+        if (!daVaoHang) {
             hetCho();
             guiLoi(MaLoi.HANG_CHO_DAY);
         }

@@ -1,0 +1,26 @@
+=== So sanh co so do - de 36 Co caro hai nguoi qua mang ===
+Java 25.0.2, 12 loi CPU, moi so la trung vi cua 7 lan do
+
+--- 1. Kiem nam quan lien tiep sau moi nuoc di ---
+2000 van danh ngau nhien toi khi co nguoi thang, tong 219327 nuoc
+Hai cach cho cung ket qua: CO
+| Cach kiem | Tong thoi gian (ms) | Moi nuoc (ns) |
+| --- | --- | --- |
+| Chi quanh o vua danh (dang dung) | 21.3 | 97 |
+| Quet lai ca ban 225 o | 849.5 | 3873 |
+Quet ca ban cham hon 39.8 lan
+
+--- 2. Hang cho ghep cap bang BlockingQueue ---
+8 luong cung xep hang, moi luong 50000 nguoi; mot luong lay tung cap; suc chua 50; tong 200000 cap
+| Hang cho | Thoi gian (ms) | Cap moi giay |
+| --- | --- | --- |
+| ArrayBlockingQueue (dang dung) | 409.6 | 488325 |
+| LinkedBlockingQueue | 145.7 | 1372618 |
+
+--- 3. May chu that: nhieu cap choi dong thoi ---
+Moi cap choi mot van 9 nuoc qua socket (X thang); 'lan luot' = so cap x thoi gian cua mot cap
+| So cap | Cung luc (ms) | Lan luot (ms) | Nhanh hon | Van moi giay |
+| --- | --- | --- | --- | --- |
+| 1 | 7.0 | 7.0 | 1.0 lan | 141 |
+| 8 | 42.0 | 56.4 | 1.3 lan | 190 |
+| 24 | 77.8 | 169.2 | 2.2 lan | 308 |

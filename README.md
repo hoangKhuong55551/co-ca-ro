@@ -23,10 +23,11 @@ duanjava/
 │   └── giaodien/     MayKhachDoHoa, TrangThaiKhach (đồ hoạ); MayKhach, ManHinh (dòng lệnh)
 ├── test/vn/dau/caro/ các lớp test JUnit 5, cùng cấu trúc package với src
 ├── lib/              junit-platform-console-standalone-1.11.4.jar
-├── docs/             bảng chức năng, sơ đồ, kết quả kiểm thử
+├── docs/             bảng chức năng, sơ đồ, kết quả kiểm thử, bảng so sánh có số đo
 ├── .vscode/          cấu hình để mở và chạy bằng Visual Studio Code
 ├── choi.bat          bấm đúp để chơi thử: mở máy chủ và hai cửa sổ đồ hoạ
 ├── kiemthu.bat       một lệnh biên dịch lại và chạy toàn bộ kiểm thử
+├── sosanh.bat        chạy các phép so sánh có số đo
 └── README.md
 ```
 
@@ -104,6 +105,16 @@ Chạy test bằng tay (sau khi `kiemthu.bat` đã biên dịch vào `bin/`):
 
 ```powershell
 java -jar lib/junit-platform-console-standalone-1.11.4.jar execute --class-path bin --scan-class-path
+```
+
+## So sánh có số đo
+
+Ba lựa chọn thiết kế được đo bằng `test/vn/dau/caro/sosanh/SoSanh.java`: kiểm năm quân quanh ô vừa đánh so với quét cả bàn,
+`ArrayBlockingQueue` so với `LinkedBlockingQueue`, và nhiều cặp chơi cùng lúc so với lần lượt trên máy chủ thật.
+Bảng kết quả và kết luận: `docs/so-sanh-hieu-nang.md`. Chạy lại (kết quả thô ghi ra `docs/ket-qua-so-sanh.txt`):
+
+```powershell
+.\sosanh.bat
 ```
 
 ## Mở bằng Visual Studio Code
